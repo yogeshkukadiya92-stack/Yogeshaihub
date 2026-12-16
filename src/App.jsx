@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { motion as Motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import { MessageCircle, ArrowUp, Settings } from 'lucide-react';
 
 import { SiteDataProvider, useSiteData } from './context/SiteDataContext';
 import Nav from './components/Nav';
+import Reveal from './components/Reveal';
+import ScrollProgress from './components/ScrollProgress';
 import Hero from './components/Hero';
 import Departments from './components/Departments';
 import Portfolio from './components/Portfolio';
@@ -15,6 +17,7 @@ import AdminPanel from './components/AdminPanel';
 
 /* ─── Sticky WhatsApp + Scroll-to-top ─── */
 function StickyActions() {
+  const reducedMotion = useReducedMotion();
   const [showScrollTop, setShowScrollTop] = useState(false);
   const { siteData } = useSiteData();
   const whatsappHref = `https://wa.me/${siteData.contact.whatsapp}?text=${encodeURIComponent('Hi Yogesh, I would like to know more about Business, Products or Academy.')}`;
@@ -33,7 +36,7 @@ function StickyActions() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })}
             className="w-10 h-10 rounded-xl bg-[#0d1524] border border-white/[0.08] flex items-center justify-center text-slate-400 hover:text-white hover:border-white/20 transition-all shadow-lg"
             aria-label="Scroll to top"
           >
@@ -100,20 +103,19 @@ function SiteContent() {
       }}
     >
 
+      <ScrollProgress />
       <a href="#main-content" className="skip-link">Skip to content</a>
       {/* Navigation */}
-      <div>
-        <Nav />
-      </div>
+      <Nav />
 
       {/* Main content */}
       <main id="main-content">
         <Hero />
-        <Departments />
-        <Portfolio />
-        <Founder />
-        <FAQ />
-        <FinalCTA />
+        <Reveal><Departments /></Reveal>
+        <Reveal><Portfolio /></Reveal>
+        <Reveal><Founder /></Reveal>
+        <Reveal><FAQ /></Reveal>
+        <Reveal><FinalCTA /></Reveal>
       </main>
 
       <Footer />
@@ -135,8 +137,10 @@ function SiteContent() {
 
 export default function App() {
   return (
-    <SiteDataProvider>
-      <SiteContent />
-    </SiteDataProvider>
+    <MotionConfig reducedMotion="user">
+      <SiteDataProvider>
+        <SiteContent />
+      </SiteDataProvider>
+    </MotionConfig>
   );
 }

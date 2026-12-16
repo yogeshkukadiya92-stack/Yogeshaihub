@@ -1,0 +1,31 @@
+/* Restrained motion and linework, layered over the studio design. */
+.scroll-progress { position:fixed; inset:0 0 auto; height:3px; background:var(--orange); transform-origin:left; z-index:80; pointer-events:none; }
+.hero-layout { perspective:1100px; }
+.hero-art { will-change:transform; }
+.hero-art:not(.custom-hero)::after { content:''; position:absolute; inset:0; border-radius:inherit; border:1px solid #ffffff25; pointer-events:none; }
+.orbital-graphic { position:absolute; width:370px; height:370px; top:-92px; right:-108px; color:#fff; opacity:.2; pointer-events:none; animation:orbital-turn 65s linear infinite; z-index:-1; }
+.graphic-cross { position:absolute; width:17px; height:17px; pointer-events:none; opacity:.5; }.graphic-cross::before,.graphic-cross::after { content:''; position:absolute; background:#fff; }.graphic-cross::before { width:17px; height:1px; top:8px; }.graphic-cross::after { width:1px; height:17px; left:8px; }.cross-one { right:38px; top:47%; }.cross-two { bottom:32px; left:32px; width:10px; height:10px; opacity:.3; }
+.pathway-card { animation:paper-drift 7s ease-in-out infinite; }.pathway-02 { animation-delay:-2.3s; }.pathway-03 { animation-delay:-4.6s; }
+.pathway-card:is(:hover,:focus-visible) { animation-play-state:paused; }
+.orbit { animation:orbit-breathe 12s ease-in-out infinite; }.orbit-two { animation-delay:-4s; }.orbit-three { animation-delay:-8s; }
+.studio-button { position:relative; overflow:hidden; transition:background .25s,transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s,border-color .25s; }
+.studio-button::after { content:''; position:absolute; top:-80%; left:-70%; width:35%; height:260%; background:#ffffff1c; transform:rotate(25deg); transition:left .6s cubic-bezier(.22,1,.36,1); pointer-events:none; }.studio-button:hover::after { left:140%; }
+.studio-button.primary:hover { box-shadow:0 8px 22px #78341b20; }
+.studio-button svg,.department-link svg,.text-link svg,.footer-links svg,.project-card > a svg { transition:transform .3s cubic-bezier(.22,1,.36,1); }
+.studio-button:hover svg,.text-link:hover svg,.footer-links a:hover svg { transform:translate(2px,-2px); }.department-link:hover svg,.project-card > a:hover svg { transform:translateX(4px); }
+.desktop-links a { position:relative; padding:7px 0; }.desktop-links a::after { content:''; position:absolute; left:0; bottom:0; width:100%; height:1px; background:var(--orange); transform:scaleX(0); transform-origin:left; transition:transform .25s; }.desktop-links a:hover::after { transform:scaleX(1); }
+.department-card { position:relative; }.department-card::before { content:''; position:absolute; left:-14px; right:-14px; top:-2px; bottom:-14px; background:var(--orange); opacity:0; border-radius:5px; pointer-events:none; transition:opacity .35s; }.department-card:hover::before { opacity:.025; }
+.department-icon { transition:transform .4s cubic-bezier(.22,1,.36,1),color .3s; }.department-card:hover .department-icon { color:var(--orange); transform:translateY(-4px) rotate(-5deg); }
+.project-card { transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s; }.project-card:hover { transform:translateY(-6px); box-shadow:0 18px 34px #00000024; }.project-mark > svg:first-child { transition:transform .4s; }.project-card:hover .project-mark > svg:first-child { transform:rotate(-7deg); }
+.founder-portrait img { transition:transform .8s cubic-bezier(.22,1,.36,1); }.founder-portrait:hover img { transform:scale(1.025); }
+.studio-contact { position:relative; isolation:isolate; overflow:hidden; }.studio-contact > .studio-container { position:relative; }.contact-graphic { position:absolute; right:-110px; top:-135px; width:460px; height:460px; color:#fff; opacity:.1; z-index:-1; pointer-events:none; animation:orbital-turn 90s linear infinite; }
+.faq-item [role="region"]:not([hidden]) { animation:answer-reveal .3s ease-out; }
+.mobile-navigation { animation:answer-reveal .25s ease-out; }
+@keyframes paper-drift { 0%,100% { translate:0 0; } 50% { translate:0 -5px; } }
+@keyframes orbital-turn { to { rotate:360deg; } }
+@keyframes orbit-breathe { 0%,100% { scale:1; opacity:1; } 50% { scale:1.035; opacity:.65; } }
+@keyframes answer-reveal { from { opacity:0; transform:translateY(-5px); } to { opacity:1; transform:translateY(0); } }
+@media(hover:none) { .hero-art { will-change:auto; }.pathway-card,.orbit { animation:none; }.project-card:hover { transform:none; }.founder-portrait:hover img { transform:none; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto!important; }.studio-site *, .studio-site *::before, .studio-site *::after { animation:none!important; transition:none!important; }.hero-art { will-change:auto; } }
+.faq-heading-line { display:block; }
+@media(max-width:760px) { .faq-heading-line { display:inline; } }
