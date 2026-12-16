@@ -4,84 +4,7 @@
     "secondName": "ai hub",
     "logoUrl": ""
   },
-  "navLinks": [
-    { "id": "home", "label": "Home" },
-    { "id": "about", "label": "About" },
-    { "id": "expertise", "label": "Expertise" },
-    { "id": "process", "label": "Process" },
-    { "id": "projects", "label": "Projects" },
-    { "id": "tools", "label": "Tools" },
-    { "id": "demo", "label": "Live Demo" },
-    { "id": "contact", "label": "Contact" },
-    { "id": "admin", "label": "Admin" }
-  ],
-  "hero": {
-    "badge": "Digital Growth & Automation",
-    "titleMain": "Get More Leads",
-    "titleHighlight": "On Autopilot.",
-    "description": "We build AI automation systems that capture leads faster, respond instantly, and help your business scale with less manual work."
-  },
-  "techStack": [
-    "React",
-    "Node.js",
-    "WhatsApp API",
-    "Meta Graph API",
-    "Python",
-    "TailwindCSS",
-    "AWS",
-    "MongoDB"
-  ],
-  "stats": [
-    { "label": "AI Models Deployed", "value": "45+" },
-    { "label": "Data Processed (TB)", "value": "500+" },
-    { "label": "Average Accuracy", "value": "98.5%" },
-    { "label": "Enterprise Clients", "value": "20+" }
-  ],
-  "about": {
-    "title": "Meet Yogesh Kukadiya",
-    "role": "Lead AI Engineer & Founder",
-    "description": "I specialize in turning AI ideas into practical systems that grow businesses through automation and better decisions.",
-    "photoUrl": ""
-  },
-  "services": [
-    {
-      "title": "Software Development",
-      "desc": "Custom software for your workflows and business goals.",
-      "icon": "Code"
-    },
-    {
-      "title": "Website Design & Development",
-      "desc": "Fast, responsive and high-converting websites.",
-      "icon": "Layout"
-    },
-    {
-      "title": "WhatsApp Automation",
-      "desc": "Automate support and lead capture instantly.",
-      "icon": "MessageCircle"
-    },
-    {
-      "title": "Facebook Lead Management",
-      "desc": "Capture and nurture leads for better conversions.",
-      "icon": "Users"
-    },
-    {
-      "title": "Social Media Content",
-      "desc": "Build your online presence with strategic content.",
-      "icon": "Share2"
-    }
-  ],
-  "process": [
-    { "no": "01", "title": "Discovery", "desc": "Audit your goals, data, and growth opportunities." },
-    { "no": "02", "title": "Architecture", "desc": "Design the best automation and AI structure." },
-    { "no": "03", "title": "Build", "desc": "Develop, test, and optimize for business impact." },
-    { "no": "04", "title": "Deploy", "desc": "Launch with monitoring and continuous improvement." }
-  ],
-  "projects": [
-    { "title": "Predictive Supply Chain Platform", "client": "Global Logistics Inc.", "metric": "Reduced stockouts by 34%" },
-    { "title": "Enterprise RAG Knowledge Bot", "client": "FinTech Solutions", "metric": "Saved 40 hrs/week in support" },
-    { "title": "Automated Defect Detection", "client": "AutoMfg Corp.", "metric": "99.2% detection accuracy" },
-    { "title": "go.shortlinks.in", "client": "Shortlinks Platform", "metric": "Smart URL shortening and click tracking" }
-  ],
+  "hero": {},
   "tools": [
     {
       "name": "Lead Capture Bot",
@@ -105,14 +28,311 @@
       "status": "Live"
     }
   ],
-  "demoResponses": [
-    "Analyzing parameters... enterprise productivity can increase by up to 40% with right AI workflows.",
-    "Processing complete. A RAG pipeline is the most reliable approach for your knowledge base.",
-    "Model suggestion: fine-tuned Llama for low-latency business Q&A use cases."
-  ],
   "contact": {
     "email": "Yogeshkukadiya92@gmail.com",
     "phone": "+91 98253 44428",
     "location": "Surat, Gujarat, India"
-  }
+  },
+  "navigation": [
+    {
+      "label": "Business",
+      "href": "#business"
+    },
+    {
+      "label": "Products",
+      "href": "#products"
+    },
+    {
+      "label": "Academy",
+      "href": "#academy"
+    },
+    {
+      "label": "Our Work",
+      "href": "#portfolio"
+    },
+    {
+      "label": "About",
+      "href": "#founder"
+    },
+    {
+      "label": "FAQ",
+      "href": "#faq"
+    }
+  ],
+  "portfolioProjects": [
+    {
+      "id": "medivault",
+      "name": "MediVault",
+      "category": "Healthcare",
+      "stage": "Web & mobile",
+      "description": "Medical report storage, family profiles and structured lab workflows.",
+      "features": [
+        "Report uploads",
+        "Lab dashboard",
+        "Family health timeline"
+      ]
+    },
+    {
+      "id": "hospital",
+      "name": "Shree Ayurved Hospital Dashboard",
+      "category": "Healthcare",
+      "stage": "Web application",
+      "description": "Hospital operations with appointments, patient journeys and diet planning.",
+      "features": [
+        "Appointments",
+        "Patient journeys",
+        "Diet plans"
+      ]
+    },
+    {
+      "id": "mfw",
+      "name": "My Fitness World",
+      "category": "Fitness",
+      "stage": "Web & mobile",
+      "description": "A fitness ecosystem bringing member tools, courses and administration together.",
+      "features": [
+        "Nutrition tracking",
+        "Course access",
+        "Admin dashboard"
+      ]
+    },
+    {
+      "id": "gymflow",
+      "name": "GymFlow",
+      "category": "Fitness",
+      "stage": "MVP / demo",
+      "description": "Gym management with member workouts, memberships and class schedules.",
+      "features": [
+        "Workout plans",
+        "Memberships",
+        "Class schedules"
+      ]
+    },
+    {
+      "id": "travelflow",
+      "name": "TravelFlow CRM",
+      "category": "Business",
+      "stage": "Web application",
+      "description": "Travel agency workflows from enquiries and follow-ups to quotations and bookings.",
+      "features": [
+        "Customer history",
+        "Itineraries & quotations",
+        "Booking pipeline"
+      ]
+    },
+    {
+      "id": "hireflow",
+      "name": "HireFlow HR",
+      "category": "Business",
+      "stage": "Web application",
+      "description": "Recruitment and people operations with organization roles and access controls.",
+      "features": [
+        "Recruitment",
+        "Attendance & leave",
+        "Organization roles"
+      ]
+    },
+    {
+      "id": "cflos",
+      "name": "CFL OS",
+      "category": "Business",
+      "stage": "Web application",
+      "description": "An operating system for workshops, coaching, training and event businesses.",
+      "features": [
+        "Workshop scheduling",
+        "Client CRM",
+        "Registration workflows"
+      ]
+    },
+    {
+      "id": "inventory",
+      "name": "Inventory & Billing",
+      "category": "Commerce",
+      "stage": "Web application",
+      "description": "Stock and billing software for everyday retail operations.",
+      "features": [
+        "Stock management",
+        "Purchase orders",
+        "Barcode scanning"
+      ]
+    },
+    {
+      "id": "fitsupplement",
+      "name": "FitSupplement Store",
+      "category": "Commerce",
+      "stage": "Web application",
+      "description": "A supplement storefront with catalog, orders and inventory administration.",
+      "features": [
+        "Product discovery",
+        "Cart & checkout",
+        "Order management"
+      ]
+    },
+    {
+      "id": "auction",
+      "name": "Cricket Auction Pro",
+      "category": "Sports",
+      "stage": "Web application",
+      "description": "A cricket auction experience for organizers, auctioneers and team owners.",
+      "features": [
+        "Player registration",
+        "Team bidding",
+        "Stage display"
+      ]
+    },
+    {
+      "id": "bookmyground",
+      "name": "BookMyGround",
+      "category": "Sports",
+      "stage": "Web & mobile project",
+      "description": "Ground discovery and slot booking with player, owner and admin experiences.",
+      "features": [
+        "Ground search",
+        "Slot booking",
+        "Owner dashboard"
+      ]
+    },
+    {
+      "id": "examhub",
+      "name": "ExamHub",
+      "category": "Education",
+      "stage": "Web application",
+      "description": "Online exams with student attempts, results and administrator tools.",
+      "features": [
+        "Timed exams",
+        "Student results",
+        "Certificates"
+      ]
+    },
+    {
+      "id": "omniwebinar",
+      "name": "OmniWebinar Pro",
+      "category": "Education",
+      "stage": "Web application",
+      "description": "Webinar tools for presenters and attendees with slides and audience interaction.",
+      "features": [
+        "Host studio",
+        "Slide presentation",
+        "Audience Q&A"
+      ]
+    },
+    {
+      "id": "callflow",
+      "name": "CallFlow",
+      "category": "Business",
+      "stage": "Android MVP",
+      "description": "A sales calling app with an offline lead queue, call history and follow-ups.",
+      "features": [
+        "Calling queue",
+        "Call dispositions",
+        "Offline persistence"
+      ]
+    },
+    {
+      "id": "anylink",
+      "name": "AnyLink",
+      "category": "Automation",
+      "stage": "Web application",
+      "description": "A link management application with a dedicated dashboard.",
+      "features": [
+        "Link management",
+        "Dashboard",
+        "Responsive interface"
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp Business Dashboard",
+      "category": "Automation",
+      "stage": "MVP / demo",
+      "description": "A SaaS dashboard prototype for contacts, campaigns, flows and agency operations.",
+      "features": [
+        "Campaign workspace",
+        "Contact management",
+        "Flow interface"
+      ]
+    },
+    {
+      "id": "replyflow",
+      "name": "ReplyFlow Dashboard",
+      "category": "Automation",
+      "stage": "In development",
+      "description": "A messaging dashboard project for business communication workflows.",
+      "features": [
+        "Messaging workspace",
+        "Dashboard interface"
+      ]
+    },
+    {
+      "id": "tradepilot",
+      "name": "TradePilot India",
+      "category": "Business",
+      "stage": "Early development",
+      "description": "A paper trading platform scaffold with planned strategy and risk modules.",
+      "features": [
+        "Paper mode foundation",
+        "Backend scaffold",
+        "Risk architecture"
+      ]
+    },
+    {
+      "id": "video",
+      "name": "Social Video Editor",
+      "category": "Creative tools",
+      "stage": "Skill pack",
+      "description": "A modular video editing workflow from analysis and cuts through captions and export.",
+      "features": [
+        "Audio cleanup",
+        "Caption workflow",
+        "Export checks"
+      ]
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram Research & Carousels",
+      "category": "Creative tools",
+      "stage": "Research workflow",
+      "description": "Research and content assets for AI topics, carousels and social posts.",
+      "features": [
+        "AI topic research",
+        "Carousel assets",
+        "Social content"
+      ]
+    },
+    {
+      "id": "optimizer",
+      "name": "Server Performance Optimizer",
+      "category": "Research tools",
+      "stage": "Skill pack",
+      "description": "Reusable helpers for stack detection, performance budgets and metric comparisons.",
+      "features": [
+        "Stack detection",
+        "Budget checks",
+        "Metric comparison"
+      ]
+    },
+    {
+      "id": "aiintelligence",
+      "name": "Global AI Intelligence",
+      "category": "Research tools",
+      "stage": "Skill pack",
+      "description": "A research workflow for AI topics, model comparisons and source evaluation.",
+      "features": [
+        "Topic scoring",
+        "Benchmark normalization",
+        "Knowledge indexing"
+      ]
+    },
+    {
+      "id": "healthintelligence",
+      "name": "Global Health Intelligence",
+      "category": "Research tools",
+      "stage": "Research workflow",
+      "description": "A structured health research workflow with a reusable report template.",
+      "features": [
+        "Research workflow",
+        "Report template"
+      ]
+    }
+  ]
 }
