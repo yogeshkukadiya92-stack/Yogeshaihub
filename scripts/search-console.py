@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 import json
 import os
 import time
+import subprocess
 from urllib.request import Request, urlopen
 from urllib.parse import quote
 from urllib.error import HTTPError
@@ -64,8 +65,8 @@ def main():
     assert prop['siteUrl'] == SITE
     maps = call(API+'/sitemaps').get('sitemap', [])
     info = next((item for item in maps if item['path']==SITEMAP), None)
-    with urlopen(SITEMAP, timeout=30) as response:
-        urls = [node.text for node in ET.parse(response).findall('.//{*}loc')]
+    xml = subprocess.check_output(['curl','-fsS','--max-time','30','--retry','2',SITEMAP])
+    urls = [node.text for node in ET.fromstring(xml).findall('.//{*}loc')]
     assert urls and all(url.startswith(SITE) for url in urls)
     resubmit = not info or (not info.get('isPending') and int(info.get('errors',0)) > 0)
     if resubmit:
