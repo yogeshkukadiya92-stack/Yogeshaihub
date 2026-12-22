@@ -7,6 +7,7 @@ import Nav from './components/Nav';
 import Reveal from './components/Reveal';
 import ScrollProgress from './components/ScrollProgress';
 import Hero from './components/Hero';
+import LatestPosts from './components/LatestPosts';
 import Departments from './components/Departments';
 import Portfolio from './components/Portfolio';
 import Founder from './components/Founder';
@@ -112,6 +113,7 @@ function SiteContent() {
       <main id="main-content">
         <Hero />
         <Reveal><Departments /></Reveal>
+        <LatestPosts />
         <Reveal><Portfolio /></Reveal>
         <Reveal><Founder /></Reveal>
         <Reveal><FAQ /></Reveal>

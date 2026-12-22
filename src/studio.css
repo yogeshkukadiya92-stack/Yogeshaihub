@@ -136,3 +136,15 @@ body { background:#f6f4ee; }
 @media(max-width:1100px) { .desktop-links { display:none; } }
 @media(min-width:761px) and (max-width:1100px) { .pathway-02 { top:135px; }.pathway-03 { top:270px; } }
 @media(max-width:760px) { .hero-art { height:505px; }.pathway-02 { top:135px; }.pathway-03 { top:270px; } }
+
+.home-blog { padding-block:clamp(44px,6vw,84px); border-block:1px solid var(--line); }
+.home-blog-heading,.home-blog-list { display:flex; gap:clamp(20px,4vw,52px); }
+.home-blog-heading { justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:30px; }
+.home-blog-heading a,.home-blog-post span { display:inline-flex; align-items:center; gap:6px; color:var(--orange); font-size:15px; font-weight:600; }
+.home-blog-post { flex:1; display:flex; flex-direction:column; border-top:2px solid var(--orange); padding-top:20px; color:var(--ink); }
+.home-blog-post div { font-size:13px; color:var(--muted); }
+.home-blog-post h3 { margin:14px 0 8px; font-size:clamp(21px,2vw,27px); font-weight:650; line-height:1.5; }
+.home-blog-post p { color:var(--muted); font-size:17px; line-height:1.75; margin:0 0 18px; }
+.home-blog-post span { margin-top:auto; }
+.home-blog-post:hover h3,.home-blog-heading a:hover { color:var(--orange); text-decoration:underline; text-underline-offset:5px; }
+@media(max-width:760px) { .home-blog-list { flex-direction:column; gap:32px; } }
