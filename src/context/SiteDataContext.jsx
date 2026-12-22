@@ -43,7 +43,7 @@ export const DEFAULT_SITE_DATA = {
     badge: 'Business · Products · Academy',
     headline: 'Build with AI. Use AI. Learn AI.',
     description:
-      'Three departments, one hub: AI automation and custom software for businesses, our own SaaS products, and practical AI knowledge and education.',
+      'Yogesh Patel offers practical AI coaching, custom software development and AI automation in Surat, Gujarat. Explore our SaaS products or discuss your project.',
     ctaPrimary: 'Talk to Yogesh',
     ctaSecondary: 'Explore Our Departments',
     trustText: 'Automation · SaaS · Education',
@@ -74,7 +74,7 @@ export const DEFAULT_SITE_DATA = {
 
   founder: {
     imageUrl: '',
-    name: 'Yogesh Kukadiya',
+    name: 'Yogesh Patel',
     title: 'Founder, Yogesh AI Hub',
     bio: 'I build AI automations and software, develop my own SaaS products, and share practical AI knowledge through Yogesh AI Hub.',
     extendedBio: 'My work is organized into three departments: Business for client solutions, Products for our own SaaS, and Academy for AI education. Each department has a clear purpose — helping you build, use or understand AI.',
