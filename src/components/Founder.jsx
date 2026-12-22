@@ -17,6 +17,7 @@ export default function Founder() {
         <p className="founder-title">{f.title}</p>
         <p className="founder-bio">{f.bio}</p><p className="muted">{f.extendedBio}</p>
         <div className="founder-socials">
+          <a href="https://about.me/yogeshpatel" target="_blank" rel="noreferrer">About.me<ArrowUpRight size={16} /></a>
           <a href="/yogeshpatel/">View profile<ArrowUpRight size={16} /></a>
           {f.linkedinUrl && <a href={f.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn<ArrowUpRight size={16} /></a>}
           <a href="https://www.instagram.com/yogesh_ai_hub/" target="_blank" rel="noreferrer">Instagram<ArrowUpRight size={16} /></a>
