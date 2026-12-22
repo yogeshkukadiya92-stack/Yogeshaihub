@@ -40,3 +40,27 @@ jobs:
           set -o pipefail
           python3 scripts/weekly-seo.py audit | tee -a "$GITHUB_STEP_SUMMARY"
           python3 scripts/check-blog.py --live
+  search-console:
+    needs: check
+    if: always() && !cancelled() && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: google-github-actions/auth@v3
+        id: google
+        with:
+          workload_identity_provider: projects/968311721885/locations/global/workloadIdentityPools/weekly-seo/providers/github
+          service_account: seo-audit@yogeshaihub-seo-1210126412.iam.gserviceaccount.com
+          create_credentials_file: false
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters,https://www.googleapis.com/auth/logging.write
+      - name: Audit Search Console and save private results
+        env:
+          GSC_TOKEN: ${{ steps.google.outputs.access_token }}
+        run: python3 scripts/search-console.py
