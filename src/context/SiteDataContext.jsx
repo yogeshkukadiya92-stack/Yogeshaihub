@@ -23,7 +23,7 @@ export const DEFAULT_SITE_DATA = {
     { label: 'Academy', href: '#academy' },
     { label: 'Our Work', href: '#portfolio' },
     { label: 'About', href: '#founder' },
-    { label: 'FAQ', href: '#faq' },
+    { label: 'Blog', href: '/blog/' }, { label: 'FAQ', href: '#faq' },
   ],
 
   portfolioProjects,
