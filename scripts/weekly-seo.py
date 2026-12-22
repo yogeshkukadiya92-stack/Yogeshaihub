@@ -15,6 +15,34 @@ def ensure(condition, message):
         raise ValueError(message)
 
 
+def restore_metadata(page, source):
+    # Recover accidentally removed tags only if visible page content has not changed.
+    parts = source.split('</head>')
+    ensure(len(parts) == 2, f'Review header on {page}')
+    patterns = [r'<title\b[^>]*>.*?</title>',
+                r"""<meta\b[^>]*\bname=["']description["'][^>]*>""",
+                r"""<script\b[^>]*type=["']application/ld\+json["'][^>]*>.*?</script>"""]
+    missing = [p for p in patterns if not re.search(p, parts[0], re.I | re.S)]
+    if not missing:
+        return source
+    history = subprocess.check_output(['git', 'log', '-n', '8', '--format=%H', '--', str(page)], text=True)
+    for revision in history.splitlines():
+        previous = subprocess.check_output(['git', 'show', f'{revision}:{page}'], text=True)
+        head, _, body = previous.partition('</head>')
+        if body.strip() != parts[1].strip():
+            continue
+        for pattern in missing.copy():
+            matches = re.findall(pattern, head, re.I | re.S)
+            if len(matches) == 1:
+                source = source.replace('</head>', matches[0]+'\n</head>')
+                missing.remove(pattern)
+                print('Restored matching metadata from history', page)
+        if not missing:
+            break
+    ensure(not missing, f'No matching metadata in recent history for {page}')
+    return source
+
+
 def repair():
     sitemap = Path('public/sitemap.xml')
     robots = Path('public/robots.txt')
@@ -25,12 +53,19 @@ def repair():
         source = page.read_text()
         url = BASE + route
         ensure('noindex' not in source.lower(), f'Review indexing intent for {route}')
+        original = source
+        source = restore_metadata(page, source)
+        for target in ROUTES + ['/blog/']:
+            for alias in ('https://www.yogeshaihub.in', 'http://www.yogeshaihub.in', 'http://yogeshaihub.in'):
+                source = source.replace(f'href="{alias}{target}"', f'href="{BASE}{target}"')
         tag = f'<link rel="canonical" href="{url}">'
         if tag not in source:
             ensure('canonical' not in source.lower() and source.count('</head>') == 1,
                    f'Review conflicting canonical on {route}')
-            page.write_text(source.replace('</head>', tag+'\n</head>'))
+            source = source.replace('</head>', tag+'\n</head>')
             print('Restored canonical', route)
+        if source != original:
+            page.write_text(source)
         if url not in [n.text for n in ET.fromstring(xml).findall('.//{*}loc')]:
             ensure(xml.count('</urlset>') == 1, 'Check sitemap structure')
             xml = xml.replace('</urlset>', f'  <url><loc>{url}</loc></url>\n</urlset>')
