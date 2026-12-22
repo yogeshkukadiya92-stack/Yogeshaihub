@@ -1,0 +1,42 @@
+name: Weekly SEO
+on:
+  schedule:
+    - cron: '47 3 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: weekly-seo
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Repair missing public metadata and validate build
+        run: |
+          python3 scripts/weekly-seo.py repair
+          npm ci --ignore-scripts
+          npm run build
+          python3 scripts/check-blog.py
+      - name: Publish only validated repairs
+        run: |
+          git add -- index.html public/{robots.txt,sitemap.xml} public/{ai-coaching-surat,software-development-surat,guides/ai-enquiry-reply,yogeshpatel}/index.html
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Restore missing public SEO metadata'
+            git push origin HEAD:main
+            echo 'Published metadata repairs' >> "$GITHUB_STEP_SUMMARY"
+            sleep 75
+          else
+            echo 'No source repairs needed' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Verify production
+        run: |
+          set -o pipefail
+          python3 scripts/weekly-seo.py audit | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 scripts/check-blog.py --live
