@@ -4,9 +4,9 @@ import { ArrowUpRight, ArrowRight, Code2, Layers, GraduationCap } from 'lucide-r
 import { useSiteData } from '../context/SiteDataContext';
 
 const pathways = [
-  { number: '01', name: 'Business', description: 'Build with AI', href: '#business', Icon: Code2 },
+  { number: '01', name: 'Business', description: 'Custom software', href: '/software-development-surat/', Icon: Code2 },
   { number: '02', name: 'Products', description: 'Use AI', href: '#products', Icon: Layers },
-  { number: '03', name: 'Academy', description: 'Learn AI', href: '#academy', Icon: GraduationCap },
+  { number: '03', name: 'Academy', description: 'AI coaching', href: '/ai-coaching-surat/', Icon: GraduationCap },
 ];
 
 export default function Hero() {

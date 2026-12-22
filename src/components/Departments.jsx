@@ -26,6 +26,8 @@ export default function Departments() {
               <ul className="department-offerings">
                 {offerings.map(text => <li key={text} className="flex gap-3"><ArrowRight aria-hidden="true" size={14} />{text}</li>)}
               </ul>
+              {id === 'business' && <a className="text-link" href="/software-development-surat/">Software developer in Surat →</a>}
+              {id === 'academy' && <a className="text-link" href="/ai-coaching-surat/">AI coach in Surat →</a>}
               <a href={`https://wa.me/${siteData.contact.whatsapp}?text=${encodeURIComponent(`Hi Yogesh, I am interested in ${name}.`)}`} target="_blank" rel="noreferrer" className="department-link">{cta}<ArrowRight className="w-4 h-4 shrink-0" /></a>
             </article>
           ))}
