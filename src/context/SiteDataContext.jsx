@@ -78,8 +78,8 @@ export const DEFAULT_SITE_DATA = {
     title: 'Founder, Yogesh AI Hub',
     bio: 'I build AI automations and software, develop my own SaaS products, and share practical AI knowledge through Yogesh AI Hub.',
     extendedBio: 'My work is organized into three departments: Business for client solutions, Products for our own SaaS, and Academy for AI education. Each department has a clear purpose — helping you build, use or understand AI.',
-    linkedinUrl: 'https://linkedin.com/in/yogeshkukadiya',
-    twitterUrl: 'https://twitter.com/',
+    linkedinUrl: 'https://www.linkedin.com/in/yogesh-patel-4468331a0/',
+    twitterUrl: '',
     highlights: [],
   },
 
