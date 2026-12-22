@@ -7,7 +7,7 @@
     "dev": "vite",
     "dev:client": "vite",
     "dev:server": "node server/index.js",
-    "build": "vite build && node scripts/blog.mjs",
+    "build": "vite build && node scripts/blog.mjs && node scripts/seo.mjs",
     "lint": "eslint .",
     "test:security": "node --test server/security.test.js",
     "preview": "vite preview",
