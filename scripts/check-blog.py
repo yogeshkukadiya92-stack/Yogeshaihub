@@ -1,13 +1,11 @@
 """Check the built blog or verify a published post against its generated HTML."""
 from pathlib import Path
 from xml.etree import ElementTree as ET
-import json, re, sys, urllib.request
-from urllib.parse import urlparse
+import json, re, sys, subprocess
 base='https://yogeshaihub.in'
 def get(path):
     if '--live' in sys.argv:
-        with urllib.request.urlopen(base+path,timeout=20) as response:
-            return response.read().decode()
+        return subprocess.check_output(['curl','-fsSL','--max-time','20',base+path],text=True)
     return Path('dist'+path+('index.html' if path.endswith('/') else '')).read_text()
 locs=[e.text for e in ET.fromstring(get('/sitemap.xml')).findall('.//{*}loc')]
 feed=ET.fromstring(get('/blog/feed.xml')).findall('./channel/item/link')
